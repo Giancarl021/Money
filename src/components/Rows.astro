@@ -1,0 +1,23 @@
+---
+import Cash from './Cash.astro'
+import Icon from './Icon.astro'
+interface Props { coins?: boolean }
+const { coins } = Astro.props
+const values = coins ? [100,50,25,10,5,1] : [20000,10000,5000,2000,1000,500,200]
+---
+{values.map(cents => {
+  const name = (coins ? 'moeda' : 'nota') + ' de ' + (cents < 100 ? cents + (cents === 1 ? ' centavo' : ' centavos') : cents/100 + (cents === 100 ? ' real' : ' reais'))
+  return (
+    <div class="row" data-cents={cents} role="group" aria-label={name}>
+      <div class="cash"><Cash cents={cents}/>{coins && <span>{cents === 100 ? 'R$ 1' : cents + ' ¢'}</span>}</div>
+      <div class="stepper">
+        <button data-step="-1" aria-label={'Remover ' + name} disabled><Icon name="minus"/></button>
+        <input class="quantity" type="text" inputmode="numeric" pattern="[0-9]*"
+          enterkeyhint="done" autocomplete="off" maxlength="6" value="0"
+          aria-label={'Quantidade de ' + name}/>
+        <button data-step="1" aria-label={'Adicionar ' + name}><Icon name="plus"/></button>
+      </div>
+      <span class="subtotal">R$ 0,00</span>
+    </div>
+  )
+})}

@@ -1,0 +1,35 @@
+---
+interface Props { cents: number }
+const { cents } = Astro.props
+const notes: Record<number, [string, string]> = {
+  // Tartaruga, garça, arara, borboleta, onça, garoupa e lobo-guará
+  200: ['#83cdff', 'M6 13Q7 5 18 6Q25 11 18 18Q8 19 6 13Z M19 8Q26 4 26 9Q26 13 21 12M10 7Q3 2 3 6L7 10M10 18Q3 23 4 18L7 15M17 6L14 2M17 18L14 22M10 12L13 9L17 12L13 15Z'],
+  500: ['#d4afff', 'M2 17Q7 10 15 12Q12 3 19 3Q22 3 22 6L27 8H19Q18 8 20 12Q23 21 9 19Z M5 16L13 15M14 20L12 23M18 20L17 23'],
+  1000: ['#ff918e', 'M5 22L8 10Q9 1 18 3Q26 4 24 13L19 10Q18 16 12 18L10 22 M18 3Q15 7 19 10M13 7h.6M8 11L15 13'],
+  2000: ['#ffda59', 'M14 12C2 -5 -1 9 6 14C0 20 10 26 14 15C18 26 28 20 22 14C29 9 26 -5 14 12ZM14 18V9L11 4M14 9L17 4M6 14L10 13M22 14L18 13'],
+  5000: ['#ffb578', 'M6 10C-1 5 7 0 10 6Q14 4 18 6C21 0 29 5 22 10Q26 20 14 22Q2 20 6 10ZM9 12L11 13M19 12L17 13M13 16H15L14 17ZM14 8V9M8 16h.3M20 16h.3'],
+  10000: ['#6edfd6', 'M8 12Q17 1 26 12Q17 23 8 12L2 18V6ZM13 8L11 3L19 6M17 8Q14 12 17 16M21 11h.3M11 11L12 12L11 13'],
+  20000: ['#c1c8d1', 'M5 13L4 2L12 8H16L24 2L23 13L14 22ZM9 12L12 14M19 12L16 14M12 18H16L14 20Z']
+}
+const note = notes[cents]
+---
+{note ? (
+  <svg class="note" viewBox="0 0 92 44" aria-hidden="true">
+    <rect x="1" y="1" width="90" height="42" rx="3" fill={note[0]} stroke-width="2.4"/>
+    <path d="M6 13q7 0 7-7h66q0 7 7 7v18q-7 0-7 7H13q0-7-7-7Z" fill="none" stroke-width="1.4"/>
+    <text x="28" y="29" font-size={cents >= 10000 ? 18 : 21}>{cents/100}</text>
+    <path transform="translate(49 10)" d={note[1]} fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+) : (
+  <svg class="coin" viewBox="0 0 44 44" aria-hidden="true">
+    <circle cx="22" cy="22" r="20.5" stroke-width="2.5" fill={cents <= 5 ? '#ffb785' : cents === 50 ? '#cad4df' : '#ffda59'}/>
+    <circle cx="22" cy="22" r="16" fill={cents === 100 ? '#e4eaf1' : 'none'} stroke-width="1.4"/>
+    <text x="22" y="28" font-size="18">{cents === 100 ? 1 : cents}</text>
+  </svg>
+)}
+<style>
+  svg { display:block; stroke:currentColor; height:auto }
+  .note { width:min(92px,22vw) }
+  .coin { width:42px }
+  text { stroke:none; fill:currentColor; text-anchor:middle; font-weight:700; letter-spacing:-.06em }
+</style>

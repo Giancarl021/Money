@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://money.giancarl021.com.br/sitemap.xml

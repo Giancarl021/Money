@@ -1,0 +1,13 @@
+---
+const paths = {
+  notes: 'M2 5H22V19H2ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M5 12h.2M19 12h-.2',
+  coins: 'M16 9A7 7 0 1 1 2 9a7 7 0 1 1 14 0ZM9 7v4M19 9a7 7 0 1 1-10 10',
+  down: 'M6 9L12 15L18 9',
+  copy: 'M9 9H21V21H9ZM5 15H3V3H15V5',
+  trash: 'M3 6H21M9 6V3H15V6M5 6L6 21H18L19 6M10 10V17M14 10V17',
+  plus: 'M5 12H19M12 5V19',
+  minus: 'M5 12H19'
+}
+interface Props { name: keyof typeof paths }
+---
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d={paths[Astro.props.name]}/></svg>

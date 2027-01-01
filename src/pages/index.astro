@@ -1,0 +1,62 @@
+---
+import '@fontsource/space-grotesk/latin-700.css'
+import '@fontsource/space-grotesk/latin-500.css'
+import Metadata from '../components/Metadata.astro'
+import Icon from '../components/Icon.astro'
+import Rows from '../components/Rows.astro'
+import '../style.css'
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <Metadata/>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="/favicon.svg" alt="" width="54" height="48"/>
+        <h1>Contador de dinheiro</h1>
+      </header>
+      <p id="warning" role="alert" hidden>Não foi possível acessar o armazenamento local. A contagem pode ser perdida ao sair.</p>
+      <section>
+        <h2><Icon name="notes"/>Notas <span id="notes-count">0 notas</span></h2>
+        <Rows/>
+      </section>
+      <section id="coins">
+        <h2>
+          <Icon name="coins"/>Moedas <span id="coins-count">0 moedas</span>
+          <button id="toggle" aria-label="Moedas" aria-expanded="false" aria-controls="coin-list">
+            <Icon name="down"/>
+          </button>
+        </h2>
+        <div id="coin-list"><Rows coins/></div>
+      </section>
+      <div class="dock">
+        <footer>
+          <dl>
+            <div><dt><Icon name="notes"/>Notas</dt><dd id="notes-amount">R$ 0,00</dd></div>
+            <div><dt><Icon name="coins"/>Moedas</dt><dd id="coins-amount">R$ 0,00</dd></div>
+          </dl>
+          <div class="total">Total <output>R$ 0,00</output></div>
+          <button id="copy"><Icon name="copy"/><span>Copiar</span></button>
+          <button id="clear"><Icon name="trash"/>Limpar</button>
+        </footer>
+      </div>
+      <dialog aria-labelledby="question">
+        <form method="dialog">
+          <h2 id="question">Limpar contagem?</h2>
+          <p>Isso vai zerar todas as notas e moedas.</p>
+          <div>
+            <button value="cancel" autofocus>Cancelar</button>
+            <button value="clear"><Icon name="trash"/>Limpar</button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <script>
+      import '../counter'
+    </script>
+  </body>
+</html>
